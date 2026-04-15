@@ -4,7 +4,8 @@ set -euo pipefail
 AG_WB_DIR="/Applications/Antigravity.app/Contents/Resources/app/out/vs/code/electron-browser/workbench"
 AG_PANEL_DIR="/Applications/Antigravity.app/Contents/Resources/app/extensions/antigravity"
 
-SRC_DIR="/Users/pepsi/Documents/auto_retry_antigravity"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+SRC_DIR="$SCRIPT_DIR"
 SRC_WB="$SRC_DIR/auto-retry.js"
 SRC_PANEL="$SRC_DIR/auto-retry-panel.js"
 
@@ -17,6 +18,9 @@ fi
 # Backup targets (once)
 if [[ -f "$AG_WB_DIR/workbench.html" && ! -f "$AG_WB_DIR/workbench.html.bak" ]]; then
   cp "$AG_WB_DIR/workbench.html" "$AG_WB_DIR/workbench.html.bak"
+fi
+if [[ -f "$AG_WB_DIR/workbench-jetski-agent.html" && ! -f "$AG_WB_DIR/workbench-jetski-agent.html.bak" ]]; then
+  cp "$AG_WB_DIR/workbench-jetski-agent.html" "$AG_WB_DIR/workbench-jetski-agent.html.bak"
 fi
 if [[ -f "$AG_PANEL_DIR/cascade-panel.html" && ! -f "$AG_PANEL_DIR/cascade-panel.html.bak" ]]; then
   cp "$AG_PANEL_DIR/cascade-panel.html" "$AG_PANEL_DIR/cascade-panel.html.bak"
@@ -36,6 +40,13 @@ if wb.exists():
     if "auto-retry.js" not in s:
         s = s.replace("</body>", "  <script src=\"auto-retry.js\"></script>\n</body>")
         wb.write_text(s)
+
+wb_manager = Path("/Applications/Antigravity.app/Contents/Resources/app/out/vs/code/electron-browser/workbench/workbench-jetski-agent.html")
+if wb_manager.exists():
+    s = wb_manager.read_text()
+    if "auto-retry.js" not in s:
+        s = s.replace("</body>", "  <script src=\"auto-retry.js\"></script>\n</body>")
+        wb_manager.write_text(s)
 
 panel = Path("/Applications/Antigravity.app/Contents/Resources/app/extensions/antigravity/cascade-panel.html")
 if panel.exists():
