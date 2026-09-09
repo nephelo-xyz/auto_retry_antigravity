@@ -9,6 +9,8 @@ This folder contains the auto-retry scripts and helper tools for Antigravity on 
 ### What this does
 Antigravity shows an error dialog with a **Retry** button when the agent crashes. The scripts here auto-detect that button and click it, so the retry happens automatically.
 
+Only buttons whose visible label exactly matches a supported retry label are clicked. Controls such as **Retry settings** or **Do not retry** are ignored.
+
 ### Files
 - `auto-retry.js` — injected into Antigravity’s main workbench UI.
 - `auto-retry-panel.js` — injected into the Antigravity agent panel iframe (`cascade-panel.html`).
@@ -47,6 +49,8 @@ sudo rm -f "/Applications/Antigravity.app/Contents/Resources/app/out/vs/code/ele
 
 ### 作用说明
 当 agent 崩溃时，Antigravity 会弹出带有 **Retry** 按钮的错误对话框。这里的脚本会自动检测该按钮并点击，从而自动重试。
+
+脚本只点击文本与支持的重试标签完全一致的按钮；“Retry settings”“Do not retry”等其他控件不会被误点。
 
 ### 文件说明
 - `auto-retry.js` — 注入到 Antigravity 主 workbench 界面。
